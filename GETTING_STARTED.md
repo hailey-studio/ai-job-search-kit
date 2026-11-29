@@ -4,6 +4,8 @@
 
 ---
 
+想先看看用起来是什么样子？读 [examples/sample-week.md](examples/sample-week.md)，一个虚构学生的一周。
+
 ## 第 1 步：把这个仓库下载下来
 
 1. 在本仓库页面点绿色的 **Code** 按钮 → **Download ZIP**。

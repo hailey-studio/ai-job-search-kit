@@ -23,6 +23,7 @@ A ready-to-use system for finding internships with Claude: batch cold emails, a 
 | [workflows/linkedin-workflow.md](workflows/linkedin-workflow.md) | Daily LinkedIn: connect, comment, message, post, log |
 | [templates/](templates/) | Tracker CSV, prediction log, your facts file, message templates, a ready-made `CLAUDE.md` |
 | [guides/](guides/) | Running it on a schedule; privacy checklist before you share your copy |
+| [examples/sample-week.md](examples/sample-week.md) | A fictional student's week with this kit (in Chinese) |
 | [skills/](skills/) | Two Claude skills: `cold-email-batch` and `linkedin-story-post` |
 
 ## The idea in three lines

@@ -20,7 +20,7 @@
 | [workflows/interview-scheduling.md](workflows/interview-scheduling.md) | 约面试 / coffee chat 时间的规则 |
 | [workflows/linkedin-workflow.md](workflows/linkedin-workflow.md) | LinkedIn 每日运营：加人、评论、私信、发帖、记录 |
 | [templates/job-tracker.csv](templates/job-tracker.csv) | 求职追踪表模板（可导入 Google Sheets / Excel） |
-| [templates/status-values.md](templates/status-values.md) | 追踪表「状态」列的可选值 |
+| [templates/status-values.md](templates/status-values.md) | 追踪表「状态」列的可选值 + 回复率统计公式 |
 | [templates/prediction-log.csv](templates/prediction-log.csv) | 判断记录：发信前写下预测，一周后对答案 |
 | [templates/my-facts.md](templates/my-facts.md) | 你的"已确认事实清单"，AI 只能用这里面的事实写东西 |
 | [templates/linkedin-log.md](templates/linkedin-log.md) | LinkedIn 每日记录模板 |
@@ -28,6 +28,7 @@
 | [templates/CLAUDE.md](templates/CLAUDE.md) | 现成的长期指令，复制到文件夹里就生效 |
 | [guides/scheduled-tasks.md](guides/scheduled-tasks.md) | 设成每天定时自动跑（只准备，不发送） |
 | [guides/privacy-checklist.md](guides/privacy-checklist.md) | 想分享你自己的版本？先过这份隐私清单 |
+| [examples/sample-week.md](examples/sample-week.md) | 示范：一个虚构学生用这套流程的一周 |
 | [skills/](skills/) | 两个可以直接装进 Claude 的 skill：`cold-email-batch` 和 `linkedin-story-post` |
 
 ## 核心思路（三句话）
