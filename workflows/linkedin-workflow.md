@@ -52,7 +52,7 @@ Claude 一次性给出：
 ## 发帖
 
 - 用 [skills/linkedin-story-post](../skills/linkedin-story-post/SKILL.md) 写故事型帖子。
-- 帖子草稿存在一个 `post-drafts.md` 里，每篇标注状态：草稿 / 待确认 / 已排程（时间）/ 已发布 / 已取消。
+- 帖子草稿存在一个 `post-drafts.md` 里（自己新建一个空文件即可），每篇标注状态：草稿 / 待确认 / 已排程（时间）/ 已发布 / 已取消。
 - 排程后如果帖子里的数字和你最新的数字冲突，Claude 要提醒你改或取消。
 - 同一个主题一周内不发两篇。
 

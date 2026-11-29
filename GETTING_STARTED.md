@@ -37,9 +37,10 @@ Claude 以后写的每一封信都只会用这份清单里的内容。清单越�
 ## 第 4 步：建追踪表
 
 1. 打开 Google Sheets，新建一个表格。
-2. 文件 → 导入 → 上传 [templates/job-tracker.csv](templates/job-tracker.csv)。
-3. 再新建一个工作表，导入 [templates/prediction-log.csv](templates/prediction-log.csv)。
-4. 把示例行删掉。
+2. 文件 → 导入 → 上传 [templates/job-tracker.csv](templates/job-tracker.csv)，选「替换当前工作表」。
+3. 文件 → 导入 → 上传 [templates/prediction-log.csv](templates/prediction-log.csv)，这次选「插入新工作表」。
+4. **把两个工作表改名**（双击底部的标签）：第一个改成 `目标公司`，第二个改成 `判断记录`。skill 和统计公式都按这两个名字找表，名字不对会找不到。
+5. 把示例行删掉。
 
 用 Excel 也可以，双击 CSV 就能打开。用桌面版 Claude 的话，直接让它维护这两个 CSV 文件也行。
 
@@ -86,6 +87,6 @@ Claude 以后写的每一封信都只会用这份清单里的内容。清单越�
 
 **Claude 说找不到我的文件？** 确认你在桌面版里选对了文件夹，或者在网页版 Project 里上传了文件。
 
-**Claude 编了我没做过的事？** 指出来，然后让它把这条规则写进 my-facts.md 的「注意」一栏。清单写得越细，越少出错。
+**Claude 编了我没做过的事？** 指出来，然后让它把这条规则写进 my-facts.md 的「说法规则」一栏。清单写得越细，越少出错。
 
 **浏览器扩展断了？** 重新连接后让 Claude「先检查已发送列表，看哪些已经发出去了」，再继续。
