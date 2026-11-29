@@ -1,0 +1,43 @@
+# AI Job Search Kit
+
+用 Claude 找实习的一套现成流程：冷邮件批处理、求职追踪表、LinkedIn 日常运营、每天查回复、约面试时间，以及一套"AI 不许替你乱发消息"的安全规则。
+
+【在这里写你自己的故事：你为什么做这套系统、当时的求职处境、用它之后发生了什么。这段留给你自己写。】
+
+---
+
+## 这个仓库里有什么
+
+| 文件 | 用途 |
+|---|---|
+| [GETTING_STARTED.md](GETTING_STARTED.md) | **从这里开始。** 写给不会写代码的人的上手指南，一步一步来 |
+| [SAFETY_RULES.md](SAFETY_RULES.md) | 安全规则：哪些事 AI 可以自己做，哪些必须等你说"发" |
+| [workflows/cold-email-batch.md](workflows/cold-email-batch.md) | 冷邮件批处理：找公司 → 去重 → 写信 → 附件 → 定时发送 → 核对 → 记录 |
+| [workflows/daily-reply-check.md](workflows/daily-reply-check.md) | 每天查回复：邮箱、垃圾箱、各个求职网站的站内信 |
+| [workflows/interview-scheduling.md](workflows/interview-scheduling.md) | 约面试 / coffee chat 时间的规则 |
+| [workflows/linkedin-workflow.md](workflows/linkedin-workflow.md) | LinkedIn 每日运营：加人、评论、私信、发帖、记录 |
+| [templates/job-tracker.csv](templates/job-tracker.csv) | 求职追踪表模板（可导入 Google Sheets / Excel） |
+| [templates/status-values.md](templates/status-values.md) | 追踪表「状态」列的可选值 |
+| [templates/prediction-log.csv](templates/prediction-log.csv) | 判断记录：发信前写下预测，一周后对答案 |
+| [templates/my-facts.md](templates/my-facts.md) | 你的"已确认事实清单"，AI 只能用这里面的事实写东西 |
+| [templates/linkedin-log.md](templates/linkedin-log.md) | LinkedIn 每日记录模板 |
+| [skills/](skills/) | 两个可以直接装进 Claude 的 skill：`cold-email-batch` 和 `linkedin-story-post` |
+
+## 核心思路（三句话）
+
+1. **AI 做重复劳动，你做判断。** 找公司、查邮箱、写草稿、排程、记账交给 Claude；发给谁、说什么、要不要回，由你拍板。
+2. **所有事实只来自你确认过的清单。** AI 不许编经历、编数字、编引用。
+3. **一切都留记录。** 每发一封信、每加一个人都进追踪表，第二天的 Claude 才知道昨天发生了什么，也不会重复联系同一家公司。
+
+## 需要什么
+
+- 一个 Claude 账号（建议用 Claude 桌面版的 Code 功能，或 claude.ai 的 Projects）
+- 一个能发邮件的邮箱（流程里以 Outlook 网页版为例，Gmail 也行）
+- 一个 LinkedIn 账号
+- 可选：Claude 的浏览器扩展（Claude in Chrome），让 Claude 能替你操作网页
+
+不需要会写代码。
+
+## License
+
+MIT，见 [LICENSE](LICENSE)。随便用、随便改。
