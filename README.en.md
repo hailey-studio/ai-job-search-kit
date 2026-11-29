@@ -1,0 +1,45 @@
+# AI Job Search Kit
+
+[中文](README.md) | English
+
+A ready-to-use system for finding internships with Claude: batch cold emails, a job tracker, a daily LinkedIn routine, a daily reply check, rules for scheduling interviews, and a set of safety rules that stop the AI from messaging anyone without your OK.
+
+[Write your own story here: why you built this, what your search looked like, and what changed after. This part is yours to write.]
+
+> The detailed guides are currently in Chinese. Claude can translate any file for you: just ask "translate GETTING_STARTED.md into English".
+
+---
+
+## What's inside
+
+| File | What it's for |
+|---|---|
+| [GETTING_STARTED.md](GETTING_STARTED.md) | **Start here.** Step-by-step setup for people who don't code |
+| [PROMPTS.md](PROMPTS.md) | Copy-paste prompts for every step |
+| [SAFETY_RULES.md](SAFETY_RULES.md) | What the AI may do alone, and what must wait for you to say "send" |
+| [workflows/cold-email-batch.md](workflows/cold-email-batch.md) | Find companies → dedupe → draft → attach → schedule → verify → log |
+| [workflows/daily-reply-check.md](workflows/daily-reply-check.md) | Check inbox, junk folder, and job-site messages every day |
+| [workflows/interview-scheduling.md](workflows/interview-scheduling.md) | Rules for booking interviews and coffee chats |
+| [workflows/linkedin-workflow.md](workflows/linkedin-workflow.md) | Daily LinkedIn: connect, comment, message, post, log |
+| [templates/](templates/) | Tracker CSV, prediction log, your facts file, message templates, a ready-made `CLAUDE.md` |
+| [guides/](guides/) | Running it on a schedule; privacy checklist before you share your copy |
+| [skills/](skills/) | Two Claude skills: `cold-email-batch` and `linkedin-story-post` |
+
+## The idea in three lines
+
+1. **AI does the repetitive work, you make the calls.** Claude finds companies, looks up emails, drafts, schedules and keeps the books. You decide who gets what, and when.
+2. **Every fact comes from a list you confirmed.** No invented experience, numbers or quotes.
+3. **Everything is logged.** Tomorrow's Claude knows what happened today and never contacts the same company twice.
+
+## What you need
+
+- A Claude account (the desktop app's Code tab, or Projects on claude.ai)
+- An email account (the workflow uses Outlook web as the example; Gmail works too)
+- A LinkedIn account
+- Optional: the Claude in Chrome extension, so Claude can operate web pages for you
+
+No coding required.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

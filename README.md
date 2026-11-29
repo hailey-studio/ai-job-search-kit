@@ -1,5 +1,7 @@
 # AI Job Search Kit
 
+中文 | [English](README.en.md)
+
 用 Claude 找实习的一套现成流程：冷邮件批处理、求职追踪表、LinkedIn 日常运营、每天查回复、约面试时间，以及一套"AI 不许替你乱发消息"的安全规则。
 
 【在这里写你自己的故事：你为什么做这套系统、当时的求职处境、用它之后发生了什么。这段留给你自己写。】
@@ -11,6 +13,7 @@
 | 文件 | 用途 |
 |---|---|
 | [GETTING_STARTED.md](GETTING_STARTED.md) | **从这里开始。** 写给不会写代码的人的上手指南，一步一步来 |
+| [PROMPTS.md](PROMPTS.md) | 每一步都能直接复制粘贴的提示词 |
 | [SAFETY_RULES.md](SAFETY_RULES.md) | 安全规则：哪些事 AI 可以自己做，哪些必须等你说"发" |
 | [workflows/cold-email-batch.md](workflows/cold-email-batch.md) | 冷邮件批处理：找公司 → 去重 → 写信 → 附件 → 定时发送 → 核对 → 记录 |
 | [workflows/daily-reply-check.md](workflows/daily-reply-check.md) | 每天查回复：邮箱、垃圾箱、各个求职网站的站内信 |
@@ -21,6 +24,10 @@
 | [templates/prediction-log.csv](templates/prediction-log.csv) | 判断记录：发信前写下预测，一周后对答案 |
 | [templates/my-facts.md](templates/my-facts.md) | 你的"已确认事实清单"，AI 只能用这里面的事实写东西 |
 | [templates/linkedin-log.md](templates/linkedin-log.md) | LinkedIn 每日记录模板 |
+| [templates/message-templates.md](templates/message-templates.md) | 冷邮件、跟进、感谢信、LinkedIn 私信的骨架 |
+| [templates/CLAUDE.md](templates/CLAUDE.md) | 现成的长期指令，复制到文件夹里就生效 |
+| [guides/scheduled-tasks.md](guides/scheduled-tasks.md) | 设成每天定时自动跑（只准备，不发送） |
+| [guides/privacy-checklist.md](guides/privacy-checklist.md) | 想分享你自己的版本？先过这份隐私清单 |
 | [skills/](skills/) | 两个可以直接装进 Claude 的 skill：`cold-email-batch` 和 `linkedin-story-post` |
 
 ## 核心思路（三句话）

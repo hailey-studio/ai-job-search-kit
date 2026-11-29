@@ -52,10 +52,10 @@ Claude 以后写的每一封信都只会用这份清单里的内容。清单越�
 
 ## 第 6 步：放进安全规则
 
-把 [SAFETY_RULES.md](SAFETY_RULES.md) 的内容复制到：
+[templates/CLAUDE.md](templates/CLAUDE.md) 是一份现成的长期指令，已经包含 [SAFETY_RULES.md](SAFETY_RULES.md) 里最重要的规则。把里面的 `[方括号]` 换掉，然后：
 
-- 桌面版：在文件夹里新建一个 `CLAUDE.md`，粘贴进去；或者
-- 网页版：Project 的 **Instructions** 里。
+- 桌面版：把它复制到 `ai-job-search-kit` 文件夹的最外层（和 README.md 放在一起）；或者
+- 网页版：把内容粘贴到 Project 的 **Instructions** 里。
 
 这一步决定了 Claude 会不会在你没同意的情况下给人发消息。**不要跳过。**
 
@@ -67,6 +67,8 @@ Claude 以后写的每一封信都只会用这份清单里的内容。清单越�
 
 接下来 Claude 会：给你一张公司清单 → 你挑 → 它写草稿给你看 → 你改 → 你说「发」→ 它定时发送并核对 → 更新追踪表。
 
+不知道怎么开口？[PROMPTS.md](PROMPTS.md) 里每一步都有能直接复制的提示词，写信时可以参考 [templates/message-templates.md](templates/message-templates.md)。
+
 ## 之后每天
 
 | 时间 | 做什么 | 对 Claude 说 |
@@ -76,7 +78,7 @@ Claude 以后写的每一封信都只会用这份清单里的内容。清单越�
 | 中午 | LinkedIn | 「按 linkedin-workflow 跑今天的 LinkedIn」 |
 | 每周一次 | 跟进 + 对答案 | 「把超过跟进日期没回的公司列出来，顺便对一下判断记录」 |
 
-想更省事，可以让 Claude 设成每天定时任务（桌面版里叫 scheduled task），但**审批那一步永远是你**。
+想更省事，可以让 Claude 设成每天定时任务，见 [guides/scheduled-tasks.md](guides/scheduled-tasks.md)。但**审批那一步永远是你**。
 
 ## 常见问题
 
