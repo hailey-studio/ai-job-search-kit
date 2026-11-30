@@ -4,277 +4,265 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Job Search Kit</title>
-<meta name="description" content="用 Claude 找实习的开源模板：AI 起草，你来按发送。冷邮件批处理、求职追踪表、LinkedIn 工作流和人工确认安全规则。">
+<meta name="description" content="用 Claude 找实习的开源模板。AI 起草，你来按发送。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F4F7FB; --ink:#16213B; --ink-soft:#4A5672; --grid:#C7D3E6;
-  --mark:#F3E15B; --mark-ink:#16213B; --stamp:#B8322A; --sheet:#FFFFFF;
+  --paper:#F4F7FB; --sheet:#FFFFFF; --ink:#16213B; --ink-2:#56627E; --line:#D5DEEC;
+  --mark:#F3E15B; --mark-ink:#16213B; --done:#2F6B4F;
   --serif:"Noto Serif SC","Songti SC",serif;
-  --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --t-display:clamp(44px,7.2vw,88px); --t-h2:clamp(26px,3vw,34px); --t-body:17px; --t-small:14px;
+  --space:8px;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#121A2C; --ink:#E6ECF7; --ink-soft:#A3AEC6; --grid:#2C3A57;
-    --mark:#E9D54A; --mark-ink:#121A2C; --stamp:#E0605A; --sheet:#1A2439;
-  }
-}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111827; --sheet:#1A2335; --ink:#E7ECF5; --ink-2:#9AA6BF; --line:#2B3650;
+  --mark:#E8D44C; --mark-ink:#111827; --done:#7CC4A0;
+}}
 :root[data-theme="dark"]{
-  --paper:#121A2C; --ink:#E6ECF7; --ink-soft:#A3AEC6; --grid:#2C3A57;
-  --mark:#E9D54A; --mark-ink:#121A2C; --stamp:#E0605A; --sheet:#1A2439;
+  --paper:#111827; --sheet:#1A2335; --ink:#E7ECF5; --ink-2:#9AA6BF; --line:#2B3650;
+  --mark:#E8D44C; --mark-ink:#111827; --done:#7CC4A0;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans)}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line) var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.7 var(--sans);font-variant-numeric:tabular-nums}
+::selection{background:var(--mark);color:var(--mark-ink)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.measure{max-width:38em}
-mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:2px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:4px}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--serif);font-weight:900;margin:0;text-wrap:balance}
+h1{font-size:var(--t-display);line-height:1.08;letter-spacing:-.02em}
+h2{font-size:var(--t-h2);line-height:1.3}
+p{margin:0;text-wrap:pretty}
+.muted{color:var(--ink-2)}
+section{padding:calc(var(--space)*12) 0}
+section + section{border-top:1px solid var(--line)}
+.head{margin-bottom:calc(var(--space)*5)}
 
-/* top bar */
-.bar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:15px}
-.bar strong{font-family:var(--serif);font-weight:900;font-size:18px}
-.bar nav{display:flex;gap:20px}
+.nav{display:flex;justify-content:space-between;align-items:center;height:72px;font-weight:600}
+.nav a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:var(--t-small)}
+.nav a:hover{text-decoration:underline}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:56px 0 72px;border-bottom:1px solid var(--grid)}
-h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,6.2vw,72px);line-height:1.12;letter-spacing:-.01em;margin:0 0 24px}
-.lede{font-size:19px;color:var(--ink-soft);margin:0 0 32px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.hero{padding:calc(var(--space)*8) 0 calc(var(--space)*10)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:calc(var(--space)*7)}
+.hero-top p{max-width:22em;margin-top:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s ease-out}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
 .btn.primary{background:var(--ink);color:var(--paper)}
-.btn:hover{text-decoration:none;filter:brightness(1.08)}
 
-/* draft card */
-.draft{position:relative;background:var(--sheet);border:1px solid var(--grid);border-radius:4px;box-shadow:0 1px 0 var(--grid),0 12px 32px -18px rgba(22,33,59,.35);font-size:15px;line-height:1.6}
-.draft .row{display:grid;grid-template-columns:4.5em 1fr;padding:9px 18px;border-bottom:1px solid var(--grid)}
-.draft .row span:first-child{color:var(--ink-soft)}
-.draft .body{padding:16px 18px 6px;color:var(--ink)}
-.draft .body p{margin:0 0 10px}
-.draft .ph{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:2px}
-.approve{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px dashed var(--grid);background:color-mix(in srgb,var(--mark) 22%,var(--sheet))}
-.approve p{margin:0;font-size:14px}
-.approve button{font:600 15px var(--sans);padding:9px 18px;border-radius:6px;border:0;background:var(--mark);color:var(--mark-ink);cursor:pointer;white-space:nowrap;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
-.approve button[disabled]{opacity:.55;cursor:default}
-.stamp{position:absolute;right:22px;bottom:76px;font-family:var(--serif);font-weight:900;font-size:26px;color:var(--stamp);border:3px solid var(--stamp);border-radius:6px;padding:2px 12px;transform:rotate(-9deg) scale(1.6);opacity:0;pointer-events:none;line-height:1.4;text-align:center}
-.stamp small{display:block;font:600 11px var(--sans);letter-spacing:.04em}
-.draft.sent .stamp{animation:stamp .38s cubic-bezier(.2,.9,.3,1.2) forwards}
-@keyframes stamp{to{opacity:.9;transform:rotate(-9deg) scale(1)}}
-@media (prefers-reduced-motion:reduce){.draft.sent .stamp{animation:none;opacity:.9;transform:rotate(-9deg)}}
+.queue{background:var(--sheet);border-radius:14px;box-shadow:0 2px 4px rgba(22,33,59,.06),0 24px 48px -24px rgba(22,33,59,.28);overflow:hidden}
+.q-bar{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);font-weight:600}
+.q-count{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-small)}
+.q-count b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--mark);color:var(--mark-ink);transition:background .3s}
+.queue.clear .q-count b{background:var(--done);color:var(--sheet)}
+.q-list{list-style:none;margin:0;padding:0}
+.q-row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.q-row:last-child{border-bottom:0}
+.q-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--line) 45%,var(--sheet));color:var(--ink);transition:opacity .4s ease-out}
+.q-main{transition:opacity .4s ease-out}
+.q-main strong{display:block;font-weight:600;line-height:1.4}
+.q-main span{display:block;font-size:var(--t-small);color:var(--ink-2);line-height:1.5;margin-top:2px}
+.q-act{min-width:112px;display:flex;justify-content:flex-end}
+.approve{font:600 var(--t-small)/1 var(--sans);height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--mark);color:var(--mark-ink);cursor:pointer;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.12);transition:transform .12s ease-out}
+.approve:hover{transform:translateY(-1px)}
+.approve:active{transform:scale(.97)}
+.state{display:none;align-items:center;gap:6px;font-weight:600;font-size:var(--t-small);color:var(--done);white-space:nowrap}
+.q-row.done .approve{display:none}
+.q-row.done .state{display:inline-flex;animation:land .35s cubic-bezier(.2,.8,.2,1)}
+.q-row.done .q-main,.q-row.done .q-ico{opacity:.5}
+@keyframes land{from{transform:scale(1.25);opacity:0}to{transform:none;opacity:1}}
+.q-row{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 140ms + 200ms)}
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+.q-foot{padding:14px 24px;font-size:var(--t-small);color:var(--ink-2);border-top:1px solid var(--line);background:color-mix(in srgb,var(--line) 22%,var(--sheet))}
 
-/* sections */
-section{padding:72px 0;border-bottom:1px solid var(--grid)}
-h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3.6vw,40px);line-height:1.25;margin:0 0 16px}
-h3{font-size:18px;margin:0 0 6px}
-.sub{color:var(--ink-soft);margin:0 0 40px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr)}
+.flow li{display:flex;flex-direction:column;gap:12px;padding:20px 16px 0 0;border-top:2px solid var(--line);font-weight:600;line-height:1.4}
+.flow li.you{border-top-color:var(--mark)}
+.flow .dot{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--sheet);box-shadow:0 1px 2px rgba(22,33,59,.08)}
+.flow li.you .dot{background:var(--mark);color:var(--mark-ink);box-shadow:none}
+.flow small{display:block;font-weight:400;font-size:var(--t-small);color:var(--ink-2)}
 
-/* story placeholder */
-.story{border-left:4px solid var(--mark);padding:4px 0 4px 20px;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.8}
+.story{max-width:36em;line-height:1.85;color:var(--ink-2)}
 
-/* split: who does what */
-.split{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
-.split > div{padding:24px 28px 8px 0}
-.split > div + div{padding-left:28px;border-left:1px solid var(--grid)}
-.split h3{font-family:var(--serif);font-size:22px;margin-bottom:12px}
-.split ul{list-style:none;margin:0;padding:0}
-.split li{padding:10px 0;border-bottom:1px solid var(--grid)}
-.split li:last-child{border-bottom:0}
-.you li{padding-left:14px;border-left:4px solid var(--mark);margin-bottom:6px;border-bottom:0}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.rules li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.rules li svg{margin-top:4px;color:var(--ink-2)}
+.rules li.key{grid-column:1/-1;padding:20px 0;align-items:center}
+.rules li.key svg{color:var(--mark-ink);background:var(--mark);border-radius:6px;padding:3px;width:26px;height:26px;margin-top:0}
 
-/* day sheet */
-.sheet{width:100%;border-collapse:collapse;font-size:16px;background:var(--sheet);border:1px solid var(--grid)}
-.sheet th,.sheet td{text-align:left;padding:12px 16px;border:1px solid var(--grid);vertical-align:top}
-.sheet th{font-weight:600;color:var(--ink-soft);font-size:14px;background:color-mix(in srgb,var(--grid) 25%,var(--sheet))}
-.sheet td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
-.sheet code{font-size:14px}
-.scroll{overflow-x:auto}
+.files{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
+.files li{padding:14px 0;border-top:1px solid var(--line)}
+.files a{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none}
+.files a:hover{text-decoration:underline}
+.files span{display:block;font-size:var(--t-small);color:var(--ink-2);margin-top:2px}
 
-/* rules */
-.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
-.rules div{padding:20px 0;border-top:1px solid var(--grid)}
-.rules p{margin:0;color:var(--ink-soft)}
-.rules .first{grid-column:1/-1;border-top:2px solid var(--ink);padding:24px 0}
-.rules .first h3{font-family:var(--serif);font-size:24px}
+.close{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+footer{padding:32px 0 48px;font-size:var(--t-small);color:var(--ink-2);border-top:1px solid var(--line)}
 
-/* steps */
-.steps{counter-reset:s;list-style:none;margin:0;padding:0}
-.steps li{counter-increment:s;display:grid;grid-template-columns:3em 1fr;gap:8px;padding:16px 0;border-top:1px solid var(--grid)}
-.steps li::before{content:counter(s);font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.2;color:var(--ink-soft)}
-.steps p{margin:0;color:var(--ink-soft)}
-
-/* files */
-.files{margin-top:24px !important;columns:2;column-gap:48px;padding:0;margin:0;list-style:none}
-.files li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--grid)}
-.files a{font-weight:600}
-.files span{display:block;color:var(--ink-soft);font-size:15px}
-
-footer{padding:40px 0 56px;color:var(--ink-soft);font-size:14px}
-
-@media (max-width:820px){
-  .hero{grid-template-columns:1fr;gap:40px;padding:32px 0 56px}
-  .split{grid-template-columns:1fr}
-  .split > div + div{padding-left:0;border-left:0;border-top:1px solid var(--grid)}
-  .rules{grid-template-columns:1fr}
-  .files{columns:1}
-  section{padding:56px 0}
-  .bar nav a:not(:last-child){display:none}
+@media (max-width:860px){
+  .flow{grid-template-columns:repeat(3,1fr);row-gap:28px}
+  .rules,.files{grid-template-columns:1fr}
 }
-@media (max-width:480px){
+@media (max-width:560px){
   .wrap{padding:0 16px}
-  body{font-size:16px}
-  .approve{flex-direction:column;align-items:stretch}
-  .approve button{width:100%}
-  .stamp{right:14px}
+  section{padding:calc(var(--space)*8) 0}
+  .hero{padding-top:calc(var(--space)*4)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .q-row{grid-template-columns:40px 1fr;padding:16px}
+  .q-act{grid-column:2;justify-content:flex-start;min-width:0}
+  .q-bar,.q-foot{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9.5 9.5V20"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11"/><path d="M4 18h3"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.3 1.3a11.4 11.4 0 0 0-6 0C6.7 2.9 5.7 3.2 5.7 3.2a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.3 9.6c0 4.7 2.8 5.7 5.5 6a2.8 2.8 0 0 0-.8 2.2V21"/></symbol>
+</svg>
+
 <div class="wrap">
-  <header class="bar">
-    <strong>AI Job Search Kit</strong>
-    <nav aria-label="页面导航">
-      <a href="#how">怎么分工</a>
-      <a href="#rules">安全规则</a>
-      <a href="https://github.com/hailey-studio/ai-job-search-kit">GitHub</a>
-    </nav>
-  </header>
+  <nav class="nav" aria-label="主导航">
+    <span>AI Job Search Kit</span>
+    <a href="https://github.com/hailey-studio/ai-job-search-kit"><svg class="i"><use href="#i-gh"/></svg>GitHub</a>
+  </nav>
 
-  <div class="hero">
-    <div>
-      <h1>AI 起草，<br>你来按发送。</h1>
-      <p class="lede measure">一套用 Claude 找实习的开源模板。找公司、查邮箱、写草稿、排程、记账交给 AI；发给谁、说什么、要不要回，由你决定。不会写代码也能用。</p>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/GETTING_STARTED.md">看上手指南</a>
-        <a class="btn" href="https://github.com/hailey-studio/ai-job-search-kit/archive/refs/heads/main.zip">下载模板</a>
-      </div>
-    </div>
-
-    <div class="draft" id="draft" aria-label="示例：一封等待你批准的冷邮件草稿">
-      <div class="row"><span>收件人</span><span>founder@northwind-labs.example</span></div>
-      <div class="row"><span>主题</span><span>Idea for your new student plan</span></div>
-      <div class="body">
-        <p>Hi Sam,</p>
-        <p>I saw you just launched a student plan, and I think campus clubs could be the fastest way in.</p>
-        <p>I'm a Year 3 student at <span class="ph">[Your University]</span>. Last term I <span class="ph">[one real thing, with a number]</span>.</p>
-        <p>Open to a 15-minute chat next week?</p>
-      </div>
-      <div class="approve">
-        <p>Claude 已写好、已核对附件。<strong>发不发，你说了算。</strong></p>
-        <button type="button" id="send">批准发送</button>
-      </div>
-      <div class="stamp" aria-hidden="true">已排程<small>明早 8:30</small></div>
-    </div>
-  </div>
-
-  <section aria-labelledby="story-h">
-    <h2 id="story-h">为什么做这个</h2>
-    <p class="story measure">【在这里写你自己的故事：你为什么做这套系统、当时的求职处境、用它之后发生了什么。这段留给你自己写。】</p>
-  </section>
-
-  <section id="how" aria-labelledby="how-h">
-    <h2 id="how-h">怎么分工</h2>
-    <p class="sub measure">这套模板的规则只有一条：<mark>黄色的部分</mark>永远是你的。</p>
-    <div class="split">
+  <header class="hero">
+    <div class="hero-top">
       <div>
-        <h3>Claude 做</h3>
-        <ul>
-          <li>找 10–20 家公司，在官网上确认公开邮箱</li>
-          <li>读追踪表去重，不重复联系同一家</li>
-          <li>按你的事实清单写草稿，一家一个切入点</li>
-          <li>加附件、把链接改成可点击、定时发送</li>
-          <li>发完回草稿箱核对，再更新追踪表</li>
-          <li>每天查收件箱、垃圾箱和各个求职网站</li>
-        </ul>
+        <h1>AI 起草，<br>你来按发送。</h1>
+        <p class="muted">用 Claude 找实习的开源模板。不需要写代码。</p>
       </div>
-      <div class="you">
-        <h3>你做</h3>
-        <ul>
-          <li>挑公司</li>
-          <li>改草稿，说「发」</li>
-          <li>每一条一对一回复，看过全文再放行</li>
-          <li>定面试时间</li>
-          <li>去聊天</li>
-        </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/hailey-studio/ai-job-search-kit/archive/refs/heads/main.zip"><svg class="i"><use href="#i-download"/></svg>下载模板</a>
+        <a class="btn" href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/GETTING_STARTED.md">上手指南</a>
       </div>
     </div>
-  </section>
 
-  <section aria-labelledby="day-h">
-    <h2 id="day-h">一天怎么过</h2>
-    <p class="sub measure">流程跑顺之后，你每天大约花 15 分钟做选择题。</p>
-    <div class="scroll">
-      <table class="sheet">
-        <thead><tr><th>时间</th><th>Claude 准备</th><th>你决定</th></tr></thead>
-        <tbody>
-          <tr><td>09:00</td><td>查所有渠道的回复，起草回信，把要你决定的事排在最前面</td><td><mark>回哪几封，怎么回</mark></td></tr>
-          <tr><td>13:00</td><td>LinkedIn：15 个加人建议、3 条评论、给新好友的私信</td><td><mark>哪些发，哪些改</mark></td></tr>
-          <tr><td>有人约你</td><td>查日历，写好带时区的回复，整理一页对方背景</td><td><mark>定时间</mark></td></tr>
-          <tr><td>每周一</td><td>列出到期没回的公司，写好跟进；对一下判断记录</td><td><mark>跟进哪几家</mark></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="rules" aria-labelledby="rules-h">
-    <h2 id="rules-h">安全规则</h2>
-    <p class="sub measure">你的名字挂在每一封信上。这些规则写进 Claude 的长期指令里，每次都生效。</p>
-    <div class="rules">
-      <div class="first">
-        <h3>一对一回复，必须你看过全文、说「发」才发</h3>
-        <p class="measure">收件人、抄送、正文、附件、链接都列出来。今天批准的只对这一批有效，不延续到明天。</p>
+    <div class="queue" id="queue" aria-label="示例：今天等你批准的事">
+      <div class="q-bar">
+        <span>今天</span>
+        <span class="q-count" aria-live="polite"><span id="q-label">等你决定</span><b id="q-num">4</b></span>
       </div>
-      <div><h3>只用你确认过的事实</h3><p>经历、数字、头衔只能来自你的事实清单。没有的就问你，不猜，不补。</p></div>
-      <div><h3>有一份「不提」清单</h3><p>你不想出现在外联内容里的事，写下来，Claude 每封都对照自查。</p></div>
-      <div><h3>做完必须核对</h3><p>邮件在「已计划」里且带附件，邀请在列表里显示 Pending。核对不了就直说。</p></div>
-      <div><h3>断线后先查已发送</h3><p>浏览器掉线，先看实际发出了哪些，绝不重复发。</p></div>
-      <div><h3>不碰密码和钱</h3><p>不输入密码、验证码、卡号，不付费，不替你接受条款。</p></div>
-      <div><h3>公开内容也要你点头</h3><p>发帖、改主页、定时发布，都等你说「发」或「改」。</p></div>
+      <ol class="q-list">
+        <li class="q-row" style="--i:0">
+          <span class="q-ico"><svg class="i"><use href="#i-mail"/></svg></span>
+          <span class="q-main"><strong>冷邮件给 Rivet Notes 创始人</strong><span>简历和作品集已附上，链接都能点开</span></span>
+          <span class="q-act"><button class="approve" type="button">批准发送</button><span class="state"><svg class="i"><use href="#i-clock"/></svg>明早 8:30 发出</span></span>
+        </li>
+        <li class="q-row" style="--i:1">
+          <span class="q-ico"><svg class="i"><use href="#i-reply"/></svg></span>
+          <span class="q-main"><strong>Paperlane 约你周四 15:00 通话</strong><span>日历没有冲突，回复里写了时区</span></span>
+          <span class="q-act"><button class="approve" type="button">确认时间</button><span class="state"><svg class="i"><use href="#i-check"/></svg>已回复</span></span>
+        </li>
+        <li class="q-row" style="--i:2">
+          <span class="q-ico"><svg class="i"><use href="#i-people"/></svg></span>
+          <span class="q-main"><strong>LinkedIn：12 个加人，3 条评论</strong><span>和已联系过的人去重了</span></span>
+          <span class="q-act"><button class="approve" type="button">全部发出</button><span class="state"><svg class="i"><use href="#i-check"/></svg>已发出</span></span>
+        </li>
+        <li class="q-row" style="--i:3">
+          <span class="q-ico"><svg class="i"><use href="#i-redo"/></svg></span>
+          <span class="q-main"><strong>跟进 2 家 7 天没回的公司</strong><span>同一线程，换了新角度</span></span>
+          <span class="q-act"><button class="approve" type="button">批准跟进</button><span class="state"><svg class="i"><use href="#i-clock"/></svg>明早发出</span></span>
+        </li>
+      </ol>
+      <div class="q-foot">示例数据。Claude 准备好每一件事，发不发由你点。</div>
     </div>
-  </section>
+  </header>
+</div>
 
-  <section aria-labelledby="start-h">
-    <h2 id="start-h">一小时跑通第一批</h2>
-    <p class="sub measure">按顺序做。每一步在<a href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/GETTING_STARTED.md">上手指南</a>里都有详细说明。</p>
-    <ol class="steps">
-      <li><div><h3>下载模板</h3><p>GitHub 页面上点 Code，再点 Download ZIP，解压到桌面。</p></div></li>
-      <li><div><h3>准备 Claude</h3><p>桌面版打开 Code 标签选这个文件夹，或者在 claude.ai 新建一个 Project。</p></div></li>
-      <li><div><h3>填事实清单</h3><p>让 Claude 一条一条问你，把 my-facts.md 填完。这是最重要的一步。</p></div></li>
-      <li><div><h3>建追踪表</h3><p>把两个 CSV 导入 Google Sheets，工作表改名为「目标公司」和「判断记录」。</p></div></li>
-      <li><div><h3>装两个 skill</h3><p>cold-email-batch 和 linkedin-story-post，装好后一句话就能跑整套流程。</p></div></li>
-      <li><div><h3>放进长期指令</h3><p>把 templates/CLAUDE.md 放到文件夹最外层。别跳过，安全规则在这里生效。</p></div></li>
-      <li><div><h3>跑第一批</h3><p>「先找 10 家公司给我看，我确认后再写信。」</p></div></li>
+<div class="wrap">
+  <section aria-labelledby="h-flow">
+    <h2 id="h-flow" class="head">一批冷邮件怎么走</h2>
+    <ol class="flow">
+      <li><span class="dot"><svg class="i"><use href="#i-search"/></svg></span>找公司<small>官网确认邮箱</small></li>
+      <li><span class="dot"><svg class="i"><use href="#i-layers"/></svg></span>去重<small>对照追踪表</small></li>
+      <li><span class="dot"><svg class="i"><use href="#i-pen"/></svg></span>起草<small>只用你的事实</small></li>
+      <li class="you"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span>你批准<small>看过全文再发</small></li>
+      <li><span class="dot"><svg class="i"><use href="#i-clock"/></svg></span>定时发送<small>附件和链接核对</small></li>
+      <li><span class="dot"><svg class="i"><use href="#i-table"/></svg></span>记录<small>7 天后提醒跟进</small></li>
     </ol>
   </section>
 
-  <section aria-labelledby="files-h">
-    <h2 id="files-h">仓库里有什么</h2>
-    <ul class="files">
-      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/GETTING_STARTED.md">GETTING_STARTED.md</a><span>写给不会写代码的人的上手指南</span></li>
-      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/PROMPTS.md">PROMPTS.md</a><span>每一步都能直接复制的提示词</span></li>
-      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/SAFETY_RULES.md">SAFETY_RULES.md</a><span>完整的安全规则</span></li>
-      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/tree/main/workflows">workflows/</a><span>冷邮件、查回复、约面试、LinkedIn 四个流程</span></li>
-      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/tree/main/templates">templates/</a><span>追踪表、判断记录、事实清单、邮件骨架、CLAUDE.md</span></li>
-      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/tree/main/skills">skills/</a><span>两个可以直接装进 Claude 的 skill</span></li>
-      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/examples/sample-week.md">examples/sample-week.md</a><span>一个虚构学生用这套流程的一周</span></li>
-      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/tree/main/guides">guides/</a><span>定时自动运行；分享你的版本前的隐私清单</span></li>
+  <section aria-labelledby="h-story">
+    <h2 id="h-story" class="head">为什么做这个</h2>
+    <p class="story">【在这里写你自己的故事：你为什么做这套系统、当时的求职处境、用它之后发生了什么。这段留给你自己写。】</p>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <h2 id="h-rules" class="head">规则</h2>
+    <ul class="rules">
+      <li class="key"><svg class="i"><use href="#i-eye"/></svg><strong>一对一的消息，你看过全文、说「发」才发。</strong></li>
+      <li><svg class="i"><use href="#i-list"/></svg><span>只用你确认过的事实</span></li>
+      <li><svg class="i"><use href="#i-ban"/></svg><span>「不提」清单里的事，一个字都不写</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span>做完回去核对，核对不了就直说</span></li>
+      <li><svg class="i"><use href="#i-plug"/></svg><span>断线后先查已发送，绝不重复发</span></li>
+      <li><svg class="i"><use href="#i-lock"/></svg><span>不碰密码、验证码和付款</span></li>
+      <li><svg class="i"><use href="#i-globe"/></svg><span>发帖和改主页，同样等你点头</span></li>
     </ul>
   </section>
 
-  <footer>
-    MIT License，随便用、随便改。<a href="https://github.com/hailey-studio/ai-job-search-kit">在 GitHub 上查看源文件</a>
-  </footer>
+  <section aria-labelledby="h-files">
+    <h2 id="h-files" class="head">仓库里有什么</h2>
+    <ul class="files">
+      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/GETTING_STARTED.md"><svg class="i"><use href="#i-file"/></svg>上手指南</a><span>一小时跑通第一批</span></li>
+      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/PROMPTS.md"><svg class="i"><use href="#i-file"/></svg>提示词</a><span>每一步复制即用</span></li>
+      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/tree/main/workflows"><svg class="i"><use href="#i-folder"/></svg>流程</a><span>冷邮件、查回复、约面试、LinkedIn</span></li>
+      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/tree/main/templates"><svg class="i"><use href="#i-folder"/></svg>模板</a><span>追踪表、事实清单、邮件骨架</span></li>
+      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/tree/main/skills"><svg class="i"><use href="#i-folder"/></svg>Skills</a><span>装进 Claude，一句话开跑</span></li>
+      <li><a href="https://github.com/hailey-studio/ai-job-search-kit/blob/main/examples/sample-week.md"><svg class="i"><use href="#i-file"/></svg>示范的一周</a><span>从第一封信到第一次通话</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-close" class="close">
+    <h2 id="h-close">下载，填好你的事实清单，开始第一批。</h2>
+    <a class="btn primary" href="https://github.com/hailey-studio/ai-job-search-kit/archive/refs/heads/main.zip"><svg class="i"><use href="#i-download"/></svg>下载模板</a>
+  </section>
 </div>
+
+<div class="wrap">
+  <footer>MIT License。<a href="https://github.com/hailey-studio/ai-job-search-kit">源文件在 GitHub</a></footer>
+</div>
+
 <script>
 (function(){
-  var btn=document.getElementById('send'), draft=document.getElementById('draft');
-  btn.addEventListener('click',function(){
-    draft.classList.add('sent');
-    btn.textContent='已排程';
-    btn.disabled=true;
+  var q = document.getElementById('queue'), num = document.getElementById('q-num'), label = document.getElementById('q-label');
+  var rows = q.querySelectorAll('.q-row');
+  var left = rows.length;
+  q.querySelectorAll('.approve').forEach(function(b){
+    b.addEventListener('click', function(){
+      var row = b.closest('.q-row');
+      if(row.classList.contains('done')) return;
+      row.classList.add('done');
+      left -= 1; num.textContent = left;
+      if(left === 0){ q.classList.add('clear'); label.textContent = '今天的决定做完了'; }
+      var next = q.querySelector('.q-row:not(.done) .approve'); if(next) next.focus();
+    });
   });
 })();
 </script>
