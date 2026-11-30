@@ -4,7 +4,15 @@
 
 A ready-to-use system for finding internships with Claude: batch cold emails, a job tracker, a daily LinkedIn routine, a daily reply check, rules for scheduling interviews, and a set of safety rules that stop the AI from messaging anyone without your OK.
 
-[Write your own story here: why you built this, what your search looked like, and what changed after. This part is yours to write.]
+## Why I built this
+
+Most of the internships I wanted were never posted. When I went through 360 job posts from AI companies hiring in Asia, growth roles were 7% of them, and the Hong Kong startups I cared about barely used job boards at all. So I started writing to founders directly.
+
+That worked better, and it made a lot more work. Find the company, confirm the email on its own site, write something specific, attach the right files, follow up a week later, keep LinkedIn going on top. Most of it was repetitive, and some of it went wrong: links that weren't clickable, a step skipped after the browser dropped.
+
+So I gave the repetitive parts to Claude and wrote a rule each time something broke. The one I care about most is that nothing goes to a person until I've read it. Early on, one line in my pitch claimed more than the facts did. I fixed it, and "only confirmed facts" became a rule too.
+
+This kit is that system, with my details taken out.
 
 > The detailed guides are currently in Chinese. Claude can translate any file for you: just ask "translate GETTING_STARTED.md into English".
 

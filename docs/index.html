@@ -99,7 +99,8 @@ section{padding:var(--s-8) 0}
 .list .meta{margin-top:2px}
 
 /* story */
-.story{max-width:var(--measure);color:var(--ink-2)}
+.story{max-width:var(--measure)}
+.story p + p{margin-top:var(--s-4)}
 
 /* files */
 .files{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s-6)}
@@ -235,7 +236,12 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;
 
   <section aria-labelledby="h-story">
     <h2 id="h-story" class="head">Why I built this</h2>
-    <p class="story">[Your story goes here: why you built this, what your search looked like, and what changed after. This part is yours to write.]</p>
+    <div class="story">
+      <p>Most of the internships I wanted were never posted. When I went through 360 job posts from AI companies hiring in Asia, growth roles were 7% of them, and the Hong Kong startups I cared about barely used job boards at all. So I started writing to founders directly.</p>
+      <p>That worked better, and it made a lot more work. Find the company, confirm the email on its own site, write something specific, attach the right files, follow up a week later, keep LinkedIn going on top. Most of it was repetitive, and some of it went wrong: links that weren&rsquo;t clickable, a step skipped after the browser dropped.</p>
+      <p>So I gave the repetitive parts to Claude and wrote a rule each time something broke. The one I care about most is that nothing goes to a person until I&rsquo;ve read it. Early on, one line in my pitch claimed more than the facts did. I fixed it, and &ldquo;only confirmed facts&rdquo; became a rule too.</p>
+      <p>This kit is that system, with my details taken out.</p>
+    </div>
   </section>
 
   <section aria-labelledby="h-files">
