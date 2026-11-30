@@ -1,6 +1,6 @@
 # AI Job Search Kit
 
-[中文](README.md) | English
+[中文](README.md) | English | [Web page](https://hailey-studio.github.io/ai-job-search-kit/)
 
 A ready-to-use system for finding internships with Claude: batch cold emails, a job tracker, a daily LinkedIn routine, a daily reply check, rules for scheduling interviews, and a set of safety rules that stop the AI from messaging anyone without your OK.
 

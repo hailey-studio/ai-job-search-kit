@@ -1,6 +1,6 @@
 # AI Job Search Kit
 
-中文 | [English](README.en.md)
+中文 | [English](README.en.md) | [网页版](https://hailey-studio.github.io/ai-job-search-kit/)
 
 用 Claude 找实习的一套现成流程：冷邮件批处理、求职追踪表、LinkedIn 日常运营、每天查回复、约面试时间，以及一套"AI 不许替你乱发消息"的安全规则。
 
