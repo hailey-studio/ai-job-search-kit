@@ -29,8 +29,14 @@ This kit is that system, with my details taken out.
 | [workflows/daily-reply-check.md](workflows/daily-reply-check.md) | Check inbox, junk folder, and job-site messages every day |
 | [workflows/interview-scheduling.md](workflows/interview-scheduling.md) | Rules for booking interviews and coffee chats |
 | [workflows/linkedin-workflow.md](workflows/linkedin-workflow.md) | Daily LinkedIn: connect, comment, message, post, log |
-| [templates/](templates/) | Tracker CSV, prediction log, your facts file, message templates, a ready-made `CLAUDE.md` |
-| [guides/](guides/) | Running it on a schedule; privacy checklist before you share your copy |
+| [workflows/roles-and-handoff.md](workflows/roles-and-handoff.md) | **Running several Claudes at once without collisions**: named roles and a handoff tab in the tracker |
+| [workflows/morning-report.md](workflows/morning-report.md) | One report a day: decisions for you first, the rest decided by default rules |
+| [workflows/application-pack.md](workflows/application-pack.md) | Nightly job applications: find posted roles, score the fit, fill the forms, leave the hard parts for you |
+| [workflows/company-deep-dig.md](workflows/company-deep-dig.md) | Nightly company sourcing for cold emails: named contacts and emails from official pages only, never guessed |
+| [workflows/alumni-referrals.md](workflows/alumni-referrals.md) | Alumni at your target companies: no-note invitations under a weekly cap |
+| [workflows/interview-prep.md](workflows/interview-prep.md) | Interviews: a one-page brief, a prep card, recording, structured notes afterwards |
+| [templates/](templates/) | Tracker CSV, handoff tab, prediction log, fit score, your facts file, message templates, interview notes, a ready-made `CLAUDE.md` |
+| [guides/](guides/) | Running it on a schedule (with a timetable that has run for over a month); privacy checklist before you share your copy |
 | [examples/sample-week.md](examples/sample-week.md) | A fictional student's week with this kit (in Chinese) |
 | [skills/](skills/) | Two Claude skills: `cold-email-batch` and `linkedin-story-post` |
 
@@ -39,6 +45,7 @@ This kit is that system, with my details taken out.
 1. **AI does the repetitive work, you make the calls.** Claude finds companies, looks up emails, drafts, schedules and keeps the books. You decide who gets what, and when.
 2. **Every fact comes from a list you confirmed.** No invented experience, numbers or quotes.
 3. **Everything is logged.** Tomorrow's Claude knows what happened today and never contacts the same company twice.
+4. **When several Claudes work for you, the tracker is the only shared memory.** One role replies to people; every other role writes to a handoff tab; one morning report sums it up. (Added December 2026, see [roles-and-handoff.md](workflows/roles-and-handoff.md).)
 
 ## What you need
 
