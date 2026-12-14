@@ -80,8 +80,13 @@ Claude 以后写的每一封信都只会用这份清单里的内容。清单越�
 | 有人回了 | 约时间 | 「按 interview-scheduling 帮我起草回复」 |
 | 中午 | LinkedIn | 「按 linkedin-workflow 跑今天的 LinkedIn」 |
 | 每周一次 | 跟进 + 对答案 | 「把超过跟进日期没回的公司列出来，顺便对一下判断记录」 |
+| 有面试了 | 会前一页 + 会后笔记 | 「介绍一下 [公司] 和 [面试官]」，会后「把这段录音整理成面试笔记」 |
 
 想更省事，可以让 Claude 设成每天定时任务，见 [guides/scheduled-tasks.md](guides/scheduled-tasks.md)。但**审批那一步永远是你**。
+
+## 第 8 步（两周之后）：加任务之前先分工
+
+一个对话 + 一个定时任务的时候不需要这步。想再加「每晚投网申」「半夜找公司」「校友内推」之前，先读 [workflows/roles-and-handoff.md](workflows/roles-and-handoff.md)，在追踪表里加一个「交接」页（模板 [templates/handoff.csv](templates/handoff.csv)），并且定下一条：**只有一个对话替你回人**。不然两个任务会回同一封信。然后按 [workflows/morning-report.md](workflows/morning-report.md) 把所有任务的结果合成每天一条早报。
 
 ## 常见问题
 

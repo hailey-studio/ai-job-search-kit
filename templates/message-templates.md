@@ -26,6 +26,20 @@ Would you be open to a 15-minute chat in the next two weeks? I'd love to hear ho
 - 只放一个数字、一个请求。
 - 不写 "I hope this email finds you well"。
 
+### 第二段的另一种写法：先送一份「小诊断」
+
+比「我很想加入你们」有效得多的，是对方公开页面上你真的看到的三个问题和改法。第二段换成：
+
+```
+Three things I noticed while going through [Company]'s site this week:
+1. [定价页只有美元，面向 [市场] 的用户没有本地货币]
+2. [博客最近一篇是 4 个月前，但你们上个月发了两个功能]
+3. [帮助中心的截图里示例全是英文用户名]
+Happy to send a one-page note on how I'd fix each.
+```
+
+规则：只写你亲眼在页面上看到的，不写「可能」；三条都要具体到页面；不要超过三条。深挖任务找到公司时就顺手写好初稿（见 [workflows/company-deep-dig.md](../workflows/company-deep-dig.md) 第 4 节）。
+
 ## 2. 7 天后跟进（同一个邮件线程里回复）
 
 ```
@@ -67,7 +81,7 @@ Best,
 
 ## 5. LinkedIn：接受邀请后的第一条私信
 
-不放链接，不要工作。
+不放链接，不要工作，不约 15 分钟。给能招人的人（招聘 / HR / 用人经理 / 创始人）发第一条消息时，先看对方回不回，再决定值不值得约。
 
 ```
 Thanks for connecting, [First name]! I've been following [他们在做的事 / 他们的某篇帖子]. [一个真诚的、具体的问题]?
@@ -84,6 +98,10 @@ I'm looking for a [role] internship at [type of company]. [一件最相关的经
 
 If it's useful, I'm happy to send a 3-minute intro video so you can see how I'd approach it. What's the best email to send it to?
 ```
+
+### 先给价值，再谈钱
+
+对方请你自我介绍或表示感兴趣时，发一段真实的介绍（背景、结果、你能做什么），不要用一句「薪资和时间怎么算」代替介绍。范围和报酬放到通话里或之后的消息里问。
 
 ## 7. Coffee chat 邀约
 
